@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cisco Korea - 조직도</title>
+<style>
+  :root {
+    --cisco-blue: #049fd9;
+    --cisco-dark: #00bceb;
+    --cisco-navy: #0d274d;
+    --bg-primary: #f5f7fa;
+    --bg-card: #ffffff;
+    --text-primary: #1a1a2e;
+    --text-secondary: #6b7280;
+    --text-light: #9ca3af;
+    --border: #e5e7eb;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .header {
+    background: var(--cisco-navy);
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .header-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header .logo {
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .header-title {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+
+  .breadcrumb-item {
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+
+  .breadcrumb-item:hover {
+    background: #e8edf3;
+    color: var(--cisco-blue);
+  }
+
+  .breadcrumb-item.active {
+    color: var(--text-primary);
+    font-weight: 600;
+    cursor: default;
+  }
+
+  .breadcrumb-item.active:hover {
+    background: transparent;
+  }
+
+  .breadcrumb-sep {
+    color: var(--text-light);
+    font-size: 11px;
+    user-select: none;
+  }
+
+  /* Container */
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+  }
+
+  /* Search */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 14px 16px 14px 44px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 15px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    outline: none;
+    transition: var(--transition);
+  }
+
+  .search-input:focus {
+    border-color: var(--cisco-blue);
+    box-shadow: 0 0 0 3px rgba(4, 159, 217, 0.12);
+  }
+
+  .search-input::placeholder {
+    color: var(--text-light);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    pointer-events: none;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    display: none;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .search-clear.visible {
+    display: block;
+  }
+
+  .search-clear:hover {
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+  }
+
+  /* View wrapper for animations */
+  .view-wrapper {
+    position: relative;
+  }
+
+  .view {
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Section label */
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 0 4px;
+    margin-bottom: 10px;
+    margin-top: 24px;
+  }
+
+  .section-label:first-child {
+    margin-top: 0;
+  }
+
+  /* Organization cards */
+  .org-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .org-card:hover {
+    border-color: var(--cisco-blue);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+
+  .org-card:active {
+    transform: translateY(0);
+  }
+
+  .org-card-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .org-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .org-icon.blue { background: #e8f4fd; color: var(--cisco-blue); }
+  .org-icon.green { background: #ecfdf5; color: #059669; }
+  .org-icon.purple { background: #f3e8ff; color: #7c3aed; }
+  .org-icon.orange { background: #fff7ed; color: #ea580c; }
+  .org-icon.pink { background: #fdf2f8; color: #db2777; }
+  .org-icon.teal { background: #f0fdfa; color: #0d9488; }
+
+  .org-info {
+    min-width: 0;
+  }
+
+  .org-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .org-meta {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .org-arrow {
+    color: var(--text-light);
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+
+  /* Person cards */
+  .person-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .person-card:hover {
+    border-color: var(--cisco-blue);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+
+  .person-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cisco-blue), var(--cisco-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .person-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .person-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .person-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .person-role {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 1px;
+  }
+
+  .person-arrow {
+    color: var(--text-light);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Person detail (modal-like) */
+  .person-detail {
+    animation: fadeIn 0.25s ease;
+  }
+
+  .detail-header {
+    text-align: center;
+    padding: 24px 20px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+  }
+
+  .detail-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cisco-blue), var(--cisco-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 32px;
+    font-weight: 600;
+    margin: 0 auto 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(4, 159, 217, 0.3);
+  }
+
+  .detail-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .detail-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .detail-org {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .detail-org-badge {
+    display: inline-block;
+    background: #f0f4f8;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin: 2px 3px;
+  }
+
+  .detail-contacts {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .detail-contact-item {
+    display: flex;
+    align-items: center;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: var(--transition);
+    gap: 14px;
+  }
+
+  .detail-contact-item:last-child {
+    border-bottom: none;
+  }
+
+  .detail-contact-item:hover {
+    background: #f8fafc;
+  }
+
+  .detail-contact-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .detail-contact-icon.phone {
+    background: #ecfdf5;
+    color: #059669;
+  }
+
+  .detail-contact-icon.mobile {
+    background: #eff6ff;
+    color: #2563eb;
+  }
+
+  .detail-contact-icon.email {
+    background: #fef3c7;
+    color: #d97706;
+  }
+
+  .detail-contact-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .detail-contact-label {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 2px;
+  }
+
+  .detail-contact-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .detail-contact-action {
+    color: var(--cisco-blue);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Search results */
+  .search-results-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    padding: 0 4px;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--text-light);
+  }
+
+  .no-results-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+  }
+
+  .no-results-text {
+    font-size: 15px;
+  }
+
+  /* Home logo section */
+  .home-hero {
+    text-align: center;
+    padding: 32px 20px 24px;
+  }
+
+  .home-logo {
+    height: 40px;
+    margin-bottom: 8px;
+  }
+
+  .home-subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  /* Count badge */
+  .count-badge {
+    background: #f0f4f8;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    margin-right: 4px;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .header {
+      padding: 12px 16px;
+    }
+
+    .breadcrumb {
+      padding: 10px 16px;
+      font-size: 12px;
+    }
+
+    .container {
+      padding: 0 16px 32px;
+    }
+
+    .org-card {
+      padding: 14px 14px;
+    }
+
+    .person-card {
+      padding: 12px 14px;
+    }
+
+    .detail-name {
+      font-size: 20px;
+    }
+
+    .search-input {
+      font-size: 16px; /* prevent iOS zoom */
+    }
+  }
+
+  @media (min-width: 600px) {
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .org-grid .org-card {
+      margin-bottom: 0;
+    }
+
+    .person-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .person-grid .person-card {
+      margin-bottom: 0;
+    }
+  }
+
+  /* Back button */
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--cisco-blue);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: none;
+    transition: var(--transition);
+    margin-bottom: 16px;
+  }
+
+  .back-btn:hover {
+    background: #e8f4fd;
+  }
+
+  /* Highlight for search */
+  mark {
+    background: #fef08a;
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/6/64/Cisco_logo.svg" alt="Cisco" height="28" style="filter: brightness(0) invert(1);">
+    <span class="header-title">조직도</span>
+  </div>
+</div>
+
+<nav class="breadcrumb" id="breadcrumb"></nav>
+
+<div class="container">
+  <div class="search-wrap">
+    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+    </svg>
+    <input type="text" class="search-input" id="searchInput" placeholder="이름, 조직, 이메일로 검색...">
+    <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+  </div>
+
+  <div class="view-wrapper" id="viewWrapper"></div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const employees = [
+  { name: "최지희", tier1: "CEO", tier2: "", tier3: "", phone: "82234298325", mobile: "010-9064-8325", email: "jichoi@cisco.com" },
+  { name: "류주희", tier1: "", tier2: "인사부", tier3: "", phone: "82234297717", mobile: "010-9435-8547", email: "jhryou@cisco.com" },
+  { name: "황승희", tier1: "", tier2: "공공사업부", tier3: "영업대표", phone: "82234298140", mobile: "010-9052-0072", email: "seuhwang@cisco.com" },
+  { name: "조길상", tier1: "", tier2: "공공사업부", tier3: "영업대표", phone: "82234298121", mobile: "010-4944-4461", email: "gicho@cisco.com" },
+  { name: "이학수", tier1: "", tier2: "공공사업부", tier3: "엔지니어", phone: "82234297774", mobile: "010-2277-7483", email: "haklee@cisco.com" },
+  { name: "강신혁", tier1: "", tier2: "공공사업부", tier3: "엔지니어", phone: "82234295010", mobile: "010-5456-9241", email: "shinhkan@cisco.com" },
+  { name: "변봉현", tier1: "엔터프라이즈", tier2: "제조/리테일", tier3: "영업대표", phone: "82234297822", mobile: "010-9930-1501", email: "bbyun@cisco.com" },
+  { name: "한승윤", tier1: "엔터프라이즈", tier2: "제조/리테일", tier3: "영업대표", phone: "82234298180", mobile: "010-6220-4234", email: "seunhan@cisco.com" },
+  { name: "윤철현", tier1: "엔터프라이즈", tier2: "제조/리테일", tier3: "영업대표", phone: "82234298170", mobile: "010-4714-5036", email: "chuyoon@cisco.com" },
+  { name: "김남철", tier1: "엔터프라이즈", tier2: "글로벌컴퍼니", tier3: "영업대표", phone: "82234297891", mobile: "010-8865-0680", email: "namckim@cisco.com" },
+  { name: "현승유", tier1: "엔터프라이즈", tier2: "글로벌컴퍼니", tier3: "영업대표", phone: "82234298935", mobile: "010-7153-5435", email: "sehyun@cisco.com" },
+  { name: "옥재범", tier1: "엔터프라이즈", tier2: "글로벌컴퍼니", tier3: "엔지니어", phone: "82234298340", mobile: "010-8994-7616", email: "johnok@cisco.com" },
+  { name: "박상우", tier1: "엔터프라이즈", tier2: "글로벌컴퍼니", tier3: "엔지니어", phone: "82234298041", mobile: "010-2752-2826", email: "sangwpar@cisco.com" },
+  { name: "김병구", tier1: "", tier2: "콜라보레이션", tier3: "영업대표", phone: "82234298040", mobile: "010-7118-5494", email: "ryankim@cisco.com" },
+  { name: "조익성", tier1: "", tier2: "콜라보레이션", tier3: "영업대표", phone: "82234292664", mobile: "010-3232-9123", email: "josecho@cisco.com" },
+  { name: "조정천", tier1: "", tier2: "콜라보레이션", tier3: "영업대표", phone: "82234292617", mobile: "010-4288-2306", email: "jccho@cisco.com" },
+  { name: "김령우", tier1: "", tier2: "콜라보레이션", tier3: "영업대표", phone: "82234298336", mobile: "010-9145-2125", email: "lykim@cisco.com" },
+  { name: "허용준", tier1: "", tier2: "콜라보레이션", tier3: "엔지니어", phone: "82234298336", mobile: "010-8964-4798", email: "yohur@cisco.com" },
+  { name: "이영찬", tier1: "", tier2: "콜라보레이션", tier3: "엔지니어", phone: "82234297763", mobile: "010-6383-1481", email: "youngcle@cisco.com" },
+  { name: "김무준", tier1: "", tier2: "콜라보레이션", tier3: "엔지니어", phone: "82234297735", mobile: "010-3236-3883", email: "ericmjk@cisco.com" }
+];
+
+// Org icon colors by name
+const orgColors = {};
+const colorList = ['blue', 'green', 'purple', 'orange', 'pink', 'teal'];
+let colorIdx = 0;
+function getOrgColor(name) {
+  if (!orgColors[name]) {
+    orgColors[name] = colorList[colorIdx % colorList.length];
+    colorIdx++;
+  }
+  return orgColors[name];
+}
+
+// Org icons
+const orgIcons = {
+  'CEO': '👤',
+  '엔터프라이즈': '🏢',
+  '인사부': '👥',
+  '공공사업부': '🏛️',
+  '콜라보레이션': '💬',
+  '제조/리테일': '🏭',
+  '글로벌컴퍼니': '🌐',
+  '영업대표': '💼',
+  '엔지니어': '⚙️'
+};
+
+function getOrgIcon(name) {
+  return orgIcons[name] || '📁';
+}
+
+// ============================================================
+// STATE
+// ============================================================
+let currentView = 'home'; // home, tier2, tier3, people, person, search
+let currentTier1 = null;
+let currentTier2 = null;
+let currentTier3 = null;
+let currentPerson = null;
+let searchQuery = '';
+
+// ============================================================
+// HELPERS
+// ============================================================
+
+// Build hierarchy
+function getTopLevelOrgs() {
+  const orgs = [];
+  const seen = new Set();
+
+  employees.forEach(e => {
+    // If has tier1, that's the top-level
+    if (e.tier1) {
+      if (!seen.has(e.tier1)) {
+        seen.add(e.tier1);
+        const count = employees.filter(x => x.tier1 === e.tier1).length;
+        orgs.push({ name: e.tier1, type: 'tier1', count });
+      }
+    } else if (e.tier2) {
+      // tier2 without tier1 is also top-level
+      if (!seen.has(e.tier2)) {
+        seen.add(e.tier2);
+        const count = employees.filter(x => !x.tier1 && x.tier2 === e.tier2).length;
+        orgs.push({ name: e.tier2, type: 'tier2-root', count });
+      }
+    }
+  });
+
+  return orgs;
+}
+
+function getTier2Orgs(tier1) {
+  const orgs = [];
+  const seen = new Set();
+  const people = []; // people with only tier1 (no tier2)
+
+  employees.forEach(e => {
+    if (e.tier1 === tier1) {
+      if (e.tier2) {
+        if (!seen.has(e.tier2)) {
+          seen.add(e.tier2);
+          const count = employees.filter(x => x.tier1 === tier1 && x.tier2 === e.tier2).length;
+          orgs.push({ name: e.tier2, count });
+        }
+      } else {
+        people.push(e);
+      }
+    }
+  });
+
+  return { orgs, people };
+}
+
+function getTier3Orgs(tier1, tier2) {
+  const orgs = [];
+  const seen = new Set();
+  const people = []; // people with tier1+tier2 but no tier3
+
+  employees.forEach(e => {
+    const matchT1 = tier1 ? e.tier1 === tier1 : !e.tier1;
+    if (matchT1 && e.tier2 === tier2) {
+      if (e.tier3) {
+        if (!seen.has(e.tier3)) {
+          seen.add(e.tier3);
+          const count = employees.filter(x => {
+            const mT1 = tier1 ? x.tier1 === tier1 : !x.tier1;
+            return mT1 && x.tier2 === tier2 && x.tier3 === e.tier3;
+          }).length;
+          orgs.push({ name: e.tier3, count });
+        }
+      } else {
+        people.push(e);
+      }
+    }
+  });
+
+  return { orgs, people };
+}
+
+function getPeopleInTier3(tier1, tier2, tier3) {
+  return employees.filter(e => {
+    const matchT1 = tier1 ? e.tier1 === tier1 : !e.tier1;
+    return matchT1 && e.tier2 === tier2 && e.tier3 === tier3;
+  });
+}
+
+function formatPhone(phone) {
+  if (!phone) return '';
+  const p = phone.replace(/\s/g, '');
+  // Format Korean number: 822-3429-XXXX → +82-2-3429-XXXX
+  if (p.startsWith('8223429') || p.startsWith('8223429')) {
+    return '+82-2-3429-' + p.slice(7);
+  }
+  if (p.startsWith('822')) {
+    return '+82-2-' + p.slice(3, 7) + '-' + p.slice(7);
+  }
+  return '+' + p;
+}
+
+function formatMobile(mobile) {
+  return mobile || '';
+}
+
+function getInitials(name) {
+  return name ? name.charAt(0) : '?';
+}
+
+function getPersonOrg(person) {
+  const parts = [];
+  if (person.tier1) parts.push(person.tier1);
+  if (person.tier2) parts.push(person.tier2);
+  if (person.tier3) parts.push(person.tier3);
+  return parts;
+}
+
+function highlightText(text, query) {
+  if (!query) return text;
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(`(${escaped})`, 'gi');
+  return text.replace(regex, '<mark>$1</mark>');
+}
+
+// ============================================================
+// RENDER FUNCTIONS
+// ============================================================
+
+function renderBreadcrumb() {
+  const bc = document.getElementById('breadcrumb');
+  const items = [];
+
+  items.push({ label: '🏠 홈', action: () => navigateTo('home') });
+
+  if (currentView === 'search') {
+    items.push({ label: '검색 결과', active: true });
+  } else if (currentTier1) {
+    items.push({ label: currentTier1, action: () => navigateTo('tier2', currentTier1) });
+
+    if (currentTier2) {
+      items.push({ label: currentTier2, action: () => navigateTo('tier3', currentTier1, currentTier2) });
+
+      if (currentTier3) {
+        items.push({ label: currentTier3, action: () => navigateTo('people', currentTier1, currentTier2, currentTier3) });
+      }
+    }
+
+    if (currentPerson) {
+      items.push({ label: currentPerson.name, active: true });
+    }
+  } else if (currentTier2) {
+    // tier2-root (no tier1)
+    items.push({ label: currentTier2, action: () => navigateTo('tier3', null, currentTier2) });
+
+    if (currentTier3) {
+      items.push({ label: currentTier3, action: () => navigateTo('people', null, currentTier2, currentTier3) });
+    }
+
+    if (currentPerson) {
+      items.push({ label: currentPerson.name, active: true });
+    }
+  } else if (currentPerson) {
+    items.push({ label: currentPerson.name, active: true });
+  }
+
+  // Mark last non-person item as active if no deeper nav
+  if (!currentPerson && items.length > 1 && currentView !== 'search') {
+    items[items.length - 1].active = true;
+  }
+
+  let html = '';
+  items.forEach((item, i) => {
+    if (i > 0) html += '<span class="breadcrumb-sep">›</span>';
+    if (item.active) {
+      html += `<span class="breadcrumb-item active">${item.label}</span>`;
+    } else {
+      html += `<span class="breadcrumb-item" onclick="(${item.action.toString()})()">${item.label}</span>`;
+    }
+  });
+
+  bc.innerHTML = html;
+}
+
+function renderHome() {
+  const orgs = getTopLevelOrgs();
+  let html = `
+    <div class="view">
+      <div class="home-hero">
+        <img class="home-logo" src="https://upload.wikimedia.org/wikipedia/commons/6/64/Cisco_logo.svg" alt="Cisco Systems" height="40">
+        <div class="home-subtitle">Cisco Korea 조직도</div>
+      </div>
+  `;
+
+  html += '<div class="section-label">조직</div>';
+  html += '<div class="org-grid">';
+  orgs.forEach(org => {
+    const icon = getOrgIcon(org.name);
+    const color = getOrgColor(org.name);
+    const clickFn = org.type === 'tier1'
+      ? `navigateTo('tier2', '${org.name}')`
+      : `navigateTo('tier3', null, '${org.name}')`;
+
+    html += `
+      <div class="org-card" onclick="${clickFn}">
+        <div class="org-card-left">
+          <div class="org-icon ${color}">${icon}</div>
+          <div class="org-info">
+            <div class="org-name">${org.name}</div>
+            <div class="org-meta">${org.count}명</div>
+          </div>
+        </div>
+        <span class="org-arrow">›</span>
+      </div>
+    `;
+  });
+  html += '</div>';
+  html += '</div>';
+
+  document.getElementById('viewWrapper').innerHTML = html;
+}
+
+function renderTier2View(tier1) {
+  const { orgs, people } = getTier2Orgs(tier1);
+
+  let html = '<div class="view">';
+
+  if (orgs.length > 0) {
+    html += '<div class="section-label">하위 조직</div>';
+    html += '<div class="org-grid">';
+    orgs.forEach(org => {
+      const icon = getOrgIcon(org.name);
+      const color = getOrgColor(org.name);
+      html += `
+        <div class="org-card" onclick="navigateTo('tier3', '${tier1}', '${org.name}')">
+          <div class="org-card-left">
+            <div class="org-icon ${color}">${icon}</div>
+            <div class="org-info">
+              <div class="org-name">${org.name}</div>
+              <div class="org-meta">${org.count}명</div>
+            </div>
+          </div>
+          <span class="org-arrow">›</span>
+        </div>
+      `;
+    });
+    html += '</div>';
+  }
+
+  if (people.length > 0) {
+    html += '<div class="section-label">구성원</div>';
+    html += '<div class="person-grid">';
+    people.forEach(p => {
+      html += renderPersonCard(p);
+    });
+    html += '</div>';
+  }
+
+  html += '</div>';
+  document.getElementById('viewWrapper').innerHTML = html;
+}
+
+function renderTier3View(tier1, tier2) {
+  const { orgs, people } = getTier3Orgs(tier1, tier2);
+
+  let html = '<div class="view">';
+
+  if (orgs.length > 0) {
+    html += '<div class="section-label">하위 조직</div>';
+    html += '<div class="org-grid">';
+    orgs.forEach(org => {
+      const icon = getOrgIcon(org.name);
+      const color = getOrgColor(org.name);
+      const t1 = tier1 ? `'${tier1}'` : 'null';
+      html += `
+        <div class="org-card" onclick="navigateTo('people', ${t1}, '${tier2}', '${org.name}')">
+          <div class="org-card-left">
+            <div class="org-icon ${color}">${icon}</div>
+            <div class="org-info">
+              <div class="org-name">${org.name}</div>
+              <div class="org-meta">${org.count}명</div>
+            </div>
+          </div>
+          <span class="org-arrow">›</span>
+        </div>
+      `;
+    });
+    html += '</div>';
+  }
+
+  if (people.length > 0) {
+    html += '<div class="section-label">구성원</div>';
+    html += '<div class="person-grid">';
+    people.forEach(p => {
+      html += renderPersonCard(p);
+    });
+    html += '</div>';
+  }
+
+  html += '</div>';
+  document.getElementById('viewWrapper').innerHTML = html;
+}
+
+function renderPeopleView(tier1, tier2, tier3) {
+  const people = getPeopleInTier3(tier1, tier2, tier3);
+
+  let html = '<div class="view">';
+  html += `<div class="section-label">구성원 · ${people.length}명</div>`;
+  html += '<div class="person-grid">';
+  people.forEach(p => {
+    html += renderPersonCard(p);
+  });
+  html += '</div>';
+  html += '</div>';
+
+  document.getElementById('viewWrapper').innerHTML = html;
+}
+
+function renderPersonCard(person, query) {
+  const orgParts = getPersonOrg(person);
+  const roleText = orgParts.join(' · ');
+  const name = query ? highlightText(person.name, query) : person.name;
+
+  return `
+    <div class="person-card" onclick="showPerson('${person.email}')">
+      <div class="person-avatar">${getInitials(person.name)}</div>
+      <div class="person-info">
+        <div class="person-name">${name}</div>
+        <div class="person-role">${query ? highlightText(roleText, query) : roleText}</div>
+      </div>
+      <span class="person-arrow">›</span>
+    </div>
+  `;
+}
+
+function renderPersonDetail(person) {
+  const orgParts = getPersonOrg(person);
+  const phoneFormatted = formatPhone(person.phone);
+  const mobileFormatted = formatMobile(person.mobile);
+  const phoneClean = person.phone.replace(/\s/g, '');
+  const phoneUri = `webextel://login?telephone=+${phoneClean}`;
+  const mobileClean = person.mobile.replace(/-/g, '');
+  const mobileUri = `webextel://login?telephone=+82${mobileClean.slice(1)}`;
+  const chatUri = `webexteams://im?email=${person.email}`;
+
+  let html = `
+    <div class="person-detail view">
+      <div class="detail-header">
+        <div class="detail-avatar">${getInitials(person.name)}</div>
+        <div class="detail-name">${person.name}</div>
+        <div class="detail-org">
+          ${orgParts.map(p => `<span class="detail-org-badge">${p}</span>`).join('')}
+        </div>
+      </div>
+      <div class="detail-contacts">
+        <a href="${phoneUri}" class="detail-contact-item">
+          <div class="detail-contact-icon phone">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+          <div class="detail-contact-info">
+            <div class="detail-contact-label">전화번호</div>
+            <div class="detail-contact-value">${phoneFormatted}</div>
+          </div>
+          <span class="detail-contact-action">Webex 통화</span>
+        </a>
+        <a href="${mobileUri}" class="detail-contact-item">
+          <div class="detail-contact-icon mobile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+          </div>
+          <div class="detail-contact-info">
+            <div class="detail-contact-label">모바일</div>
+            <div class="detail-contact-value">${mobileFormatted}</div>
+          </div>
+          <span class="detail-contact-action">Webex 통화</span>
+        </a>
+        <a href="${chatUri}" class="detail-contact-item">
+          <div class="detail-contact-icon email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="detail-contact-info">
+            <div class="detail-contact-label">이메일</div>
+            <div class="detail-contact-value">${person.email}</div>
+          </div>
+          <span class="detail-contact-action">Webex 채팅</span>
+        </a>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('viewWrapper').innerHTML = html;
+}
+
+function renderSearchResults(query) {
+  const q = query.toLowerCase();
+  const results = employees.filter(e => {
+    return e.name.toLowerCase().includes(q) ||
+           e.email.toLowerCase().includes(q) ||
+           e.tier1.toLowerCase().includes(q) ||
+           e.tier2.toLowerCase().includes(q) ||
+           e.tier3.toLowerCase().includes(q);
+  });
+
+  let html = '<div class="view">';
+
+  if (results.length === 0) {
+    html += `
+      <div class="no-results">
+        <div class="no-results-icon">🔍</div>
+        <div class="no-results-text">"${query}"에 대한 검색 결과가 없습니다.</div>
+      </div>
+    `;
+  } else {
+    html += `<div class="search-results-label">${results.length}명의 검색 결과</div>`;
+    html += '<div class="person-grid">';
+    results.forEach(p => {
+      html += renderPersonCard(p, query);
+    });
+    html += '</div>';
+  }
+
+  html += '</div>';
+  document.getElementById('viewWrapper').innerHTML = html;
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+
+function navigateTo(view, t1, t2, t3) {
+  currentView = view;
+  currentTier1 = t1 || null;
+  currentTier2 = t2 || null;
+  currentTier3 = t3 || null;
+  currentPerson = null;
+  searchQuery = '';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').classList.remove('visible');
+
+  switch (view) {
+    case 'home':
+      currentTier1 = null;
+      currentTier2 = null;
+      currentTier3 = null;
+      renderHome();
+      break;
+    case 'tier2':
+      renderTier2View(t1);
+      break;
+    case 'tier3':
+      renderTier3View(t1, t2);
+      break;
+    case 'people':
+      renderPeopleView(t1, t2, t3);
+      break;
+  }
+
+  renderBreadcrumb();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showPerson(email) {
+  const person = employees.find(e => e.email === email);
+  if (!person) return;
+
+  currentPerson = person;
+  currentView = 'person';
+
+  // Set tier context from person data
+  if (person.tier1) currentTier1 = person.tier1;
+  if (person.tier2) currentTier2 = person.tier2;
+  if (person.tier3) currentTier3 = person.tier3;
+
+  renderPersonDetail(person);
+  renderBreadcrumb();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').classList.remove('visible');
+  searchQuery = '';
+  navigateTo('home');
+}
+
+// ============================================================
+// SEARCH
+// ============================================================
+
+let searchTimeout;
+document.getElementById('searchInput').addEventListener('input', function(e) {
+  const val = e.target.value.trim();
+  const clearBtn = document.getElementById('searchClear');
+
+  if (val.length > 0) {
+    clearBtn.classList.add('visible');
+  } else {
+    clearBtn.classList.remove('visible');
+  }
+
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => {
+    if (val.length > 0) {
+      searchQuery = val;
+      currentView = 'search';
+      currentTier1 = null;
+      currentTier2 = null;
+      currentTier3 = null;
+      currentPerson = null;
+      renderSearchResults(val);
+      renderBreadcrumb();
+    } else {
+      navigateTo('home');
+    }
+  }, 200);
+});
+
+// ============================================================
+// INIT
+// ============================================================
+navigateTo('home');
+
+</script>
+</body>
+</html>
